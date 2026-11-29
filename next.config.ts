@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // The first-time homebuyer quiz is one self-contained page in public/.
+  async rewrites() {
+    return [{ source: "/quiz-rewards", destination: "/quiz-rewards.html" }];
+  },
   async redirects() {
     return [
       // Pages from the previous site that Google still knows, sent to the

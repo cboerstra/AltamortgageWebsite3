@@ -32,6 +32,9 @@ export function Hero() {
               <Link href="/mortgage-calculator" className="mt-2 inline-flex items-center gap-1.5 text-emerald font-semibold hover:text-navy transition-colors">
                 Calculate your payment <Icons.next className="w-4 h-4" />
               </Link>
+              <a href="/quiz-rewards" className="inline-flex items-center gap-2 rounded-full border border-gold bg-gold/10 px-4 py-2 text-sm font-semibold text-navy hover:bg-gold/20 transition-colors">
+                Quiz Rewards <span className="font-normal text-text-muted">· pass our first-time buyer quiz, earn $500</span> <Icons.next className="w-4 h-4" />
+              </a>
             </div>
           </div>
 

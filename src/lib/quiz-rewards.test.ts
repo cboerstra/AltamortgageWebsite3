@@ -1,0 +1,46 @@
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import nextConfig from "../../next.config";
+
+// The first-time homebuyer quiz is a self-contained page in public/, served
+// at /quiz-rewards and linked from the home page as "Quiz Rewards".
+const root = process.cwd();
+const quizFile = join(root, "public/quiz-rewards.html");
+const quiz = existsSync(quizFile) ? readFileSync(quizFile, "utf8") : "";
+
+describe("quiz rewards page", () => {
+  it("is served at /quiz-rewards", async () => {
+    const rewrites = await nextConfig.rewrites!();
+    const list = Array.isArray(rewrites) ? rewrites : rewrites.beforeFiles ?? [];
+    expect(list).toContainEqual({ source: "/quiz-rewards", destination: "/quiz-rewards.html" });
+  });
+
+  it("names its canonical address", () => {
+    expect(quiz).toContain('<link rel="canonical" href="https://www.altamortgagegroup.net/quiz-rewards" />');
+  });
+
+  it("uses the site's brand green and gold", () => {
+    expect(quiz).toContain("#004B1B");
+    expect(quiz).toContain("#C79E41");
+  });
+
+  it("loads its images from the site, and each one exists", () => {
+    expect(quiz).not.toContain("base64,");
+    for (const src of ["/images/logo.svg", "/images/quiz-hero.webp"]) {
+      expect(quiz).toContain(src);
+      expect(existsSync(join(root, "public", src)), src).toBe(true);
+    }
+  });
+
+  it("keeps the trademark notice for the gift card", () => {
+    expect(quiz).toContain("not sponsored or endorsed by Home Depot");
+  });
+});
+
+describe("home page", () => {
+  it("links to the quiz as Quiz Rewards", () => {
+    const hero = readFileSync(join(root, "src/components/home/hero.tsx"), "utf8");
+    expect(hero).toMatch(/href="\/quiz-rewards"[^>]*>\s*(<[^>]+>\s*)*Quiz Rewards/);
+  });
+});
