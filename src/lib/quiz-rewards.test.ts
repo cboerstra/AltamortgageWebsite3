@@ -64,3 +64,29 @@ describe("quiz reward claim form", () => {
     expect(terms).toContain("by text message and email");
   });
 });
+
+describe("quiz rewards in search and analytics", () => {
+  it("is listed in the sitemap", async () => {
+    const { default: sitemap } = await import("@/app/sitemap");
+    expect(sitemap().map((e) => e.url)).toContain("https://www.altamortgagegroup.net/quiz-rewards");
+  });
+
+  it("loads the site's Google Analytics tag", () => {
+    expect(quiz).toContain('src="https://www.googletagmanager.com/gtag/js?id=G-20310CDH2P"');
+    expect(quiz).toContain('gtag("config", "G-20310CDH2P")');
+  });
+
+  it("only counts visits on the live site, not previews or local copies", () => {
+    expect(quiz).toContain('location.hostname === "www.altamortgagegroup.net"');
+  });
+});
+
+describe("quiz name", () => {
+  it("is called the Homebuyer Quiz, not the first-time homebuyer quiz", () => {
+    expect(quiz).toContain("Homebuyer Quiz");
+    expect(quiz).not.toMatch(/first-time (home)?buyer quiz/i);
+    const hero = readFileSync(join(root, "src/components/home/hero.tsx"), "utf8");
+    expect(hero).toContain("pass our homebuyer quiz");
+    expect(hero).not.toMatch(/first-time (home)?buyer quiz/i);
+  });
+});
