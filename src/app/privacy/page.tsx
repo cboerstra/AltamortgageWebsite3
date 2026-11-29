@@ -14,7 +14,7 @@ export default function PrivacyPage() {
       <Breadcrumbs items={[{ label: "Privacy Policy" }]} />
 
       <h1 className="mt-6 text-4xl font-bold text-navy">Privacy Policy</h1>
-      <p className="mt-2 text-sm text-text-muted">Last updated: May 2025</p>
+      <p className="mt-2 text-sm text-text-muted">Last updated: November 2026</p>
 
       <div className="mt-8 space-y-8">
         <p className="text-text-muted leading-relaxed">
@@ -149,6 +149,40 @@ export default function PrivacyPage() {
             visitors come from. You can manage cookie preferences through your
             browser settings. Disabling cookies may limit certain functionality
             of our website.
+          </p>
+          <h3 className="text-xl font-semibold text-text mt-6 mb-3">
+            Google Analytics
+          </h3>
+          <p className="text-text-muted leading-relaxed">
+            We use Google Analytics, a service provided by Google, to understand
+            how visitors use our website: for example, which pages are viewed,
+            how long visits last, how visitors found us, their general location
+            (such as city or region), and the type of device and browser used.
+            Google Analytics uses cookies to collect this information. We use it
+            only to improve our website, and we do not use it to identify you.
+          </p>
+          <p className="text-text-muted leading-relaxed mt-3">
+            Google Analytics does not run on our loan application or borrower portal pages,
+            so information you enter or view there is not sent to Google
+            Analytics. Google handles the data it collects under its own{" "}
+            <a
+              href="https://policies.google.com/privacy"
+              className="text-navy hover:underline"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              privacy policy
+            </a>
+            . You can opt out at any time by installing the{" "}
+            <a
+              href="https://tools.google.com/dlpage/gaoptout"
+              className="text-navy hover:underline"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Google Analytics Opt-out Browser Add-on
+            </a>
+            , or by blocking or deleting cookies in your browser settings.
           </p>
         </section>
 
