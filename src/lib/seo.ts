@@ -1,12 +1,16 @@
-import { COMPANY, SERVICE_AREAS } from "./constants";
+import { COMPANY, SERVICE_AREAS, SITE_URL } from "./constants";
+
+/** One @id for the business, so search engines join its descriptions. */
+const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 import { IMAGES, absoluteImageUrl } from "./images";
 
 export function generateOrganizationSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": ORGANIZATION_ID,
     name: COMPANY.name,
-    url: `https://${COMPANY.domain}`,
+    url: SITE_URL,
     logo: absoluteImageUrl(IMAGES.logoFull),
     contactPoint: {
       "@type": "ContactPoint",
@@ -23,8 +27,9 @@ export function generateLocalBusinessSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "MortgageBroker",
+    "@id": ORGANIZATION_ID,
     name: COMPANY.name,
-    url: `https://${COMPANY.domain}`,
+    url: SITE_URL,
     telephone: COMPANY.phone,
     email: COMPANY.email,
     address: {
@@ -47,6 +52,19 @@ export function generateLocalBusinessSchema() {
         closes: "20:00",
       },
     ],
+  };
+}
+
+export function breadcrumbSchema(items: { label: string; href?: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.label,
+      ...(item.href ? { item: `${SITE_URL}${item.href}` } : {}),
+    })),
   };
 }
 

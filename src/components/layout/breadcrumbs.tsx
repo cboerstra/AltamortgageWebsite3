@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Icons } from "@/lib/icons";
+import { breadcrumbSchema } from "@/lib/seo";
 
 interface BreadcrumbItem {
   label: string;
@@ -9,16 +10,7 @@ interface BreadcrumbItem {
 export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
   const allItems = [{ label: "Home", href: "/" }, ...items];
 
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: allItems.map((item, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: item.label,
-      ...(item.href ? { item: `https://altamortgagegroup.net${item.href}` } : {}),
-    })),
-  };
+  const schemaData = breadcrumbSchema(allItems);
 
   return (
     <>

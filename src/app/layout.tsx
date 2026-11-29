@@ -15,7 +15,7 @@ const GA_ID = process.env.NODE_ENV === "production" ? process.env.NEXT_PUBLIC_GA
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://www.altamortgagegroup.net"),
-  title: { default: "Alta Mortgage Group | Utah Mortgage Broker", template: "%s | Alta Mortgage Group | Utah Mortgage Broker" },
+  title: { default: "Alta Mortgage Group | Utah Mortgage Broker", template: "%s | Alta Mortgage Group" },
   description: "Alta Mortgage Group is a local Utah mortgage broker serving Weber, Davis, Box Elder and Morgan counties. Purchase, refinance, and home equity loans in Ogden, Layton, Brigham City, Morgan, and surrounding areas.",
   keywords: ["Utah mortgage broker", "Utah mortgage lender", "home loans Utah", "mortgage rates Ogden", "refinance Weber County", "FHA loans Utah", "VA loans Utah", "first time home buyer Utah", "Davis County mortgage"],
   openGraph: { type: "website", locale: "en_US", siteName: COMPANY.name },

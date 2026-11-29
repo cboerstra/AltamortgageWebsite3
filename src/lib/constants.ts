@@ -19,6 +19,12 @@ export const COMPANY = {
   },
 } as const;
 
+/**
+ * The address the live site answers on. Canonical tags, the sitemap and the
+ * structured data all name this one, so search engines see a single site.
+ */
+export const SITE_URL = "https://www.altamortgagegroup.net";
+
 /** Whole years since the company opened; pages recompute it when they rebuild. */
 export function yearsInBusiness(now = new Date()): number {
   return now.getFullYear() - COMPANY.foundedYear;
