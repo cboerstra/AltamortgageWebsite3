@@ -117,7 +117,7 @@ or delete them later once you're confident on Vercel.
 ## Verify after deploy
 
 - [ ] `.vercel.app` URL loads fully styled
-- [ ] `/api/version` returns JSON (note: `nextBuildId` present, `config.smtp` true)
+- [ ] `/api/version` returns `ok` and the commit. For full diagnostics (`config.smtp` true, database reachable), send `Authorization: Bearer $STAFF_API_KEY`
 - [ ] `/contact` form submits and email arrives
 - [ ] `/mortgage-calculator` chart renders and sliders work
 - [ ] All footer links resolve (including `/first-time-homebuyer`, `/learning-center`)

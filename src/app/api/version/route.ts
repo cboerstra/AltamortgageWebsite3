@@ -1,9 +1,12 @@
 // Deployment + configuration diagnostics.
 //
-// Open <deployment-url>/api/version in a browser. It reports which commit is
-// running, which integrations are configured, and — the part that matters
-// when something is silently failing — whether the database can actually be
-// reached from this deployment right now, and how long that took.
+// Anyone may call <deployment-url>/api/version and learn only that the site
+// is up and which commit is running. The full diagnostics (which integrations
+// are configured and whether the database can be reached right now, with row
+// counts) need the staff key, because they describe the business to anyone
+// who asks:
+//
+//   curl -H "Authorization: Bearer $STAFF_API_KEY" <deployment-url>/api/version
 //
 // Never leaks a secret value: only presence, timings, and error text.
 
@@ -12,6 +15,7 @@ import { getPool, isDbConfigured } from "@/lib/db";
 import { mismoBackend } from "@/lib/mismo/store";
 import { isDocumentEncryptionConfigured } from "@/lib/portal/crypto";
 import { SLOT_IDS } from "@/lib/portal/document-types";
+import { requireStaffKey, STAFF_HEADERS } from "@/lib/staff-auth";
 
 export const runtime = "nodejs";
 
@@ -104,7 +108,20 @@ async function probeDatabase(): Promise<DbProbe> {
   return result;
 }
 
-export async function GET() {
+export async function GET(request: Request) {
+  // A wrong, missing or unconfigured key all get the same public answer, so
+  // the response does not reveal whether a staff key exists.
+  if (requireStaffKey(request) !== null) {
+    return NextResponse.json(
+      {
+        ok: true,
+        commit: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) || null,
+        serverTime: new Date().toISOString(),
+      },
+      { headers: STAFF_HEADERS }
+    );
+  }
+
   const db = await probeDatabase();
 
   // Vercel sets these on every deployment. Absent means "not on Vercel".
@@ -152,8 +169,6 @@ export async function GET() {
       },
       serverTime: new Date().toISOString(),
     },
-    {
-      headers: { "Cache-Control": "no-store, no-cache, must-revalidate" },
-    }
+    { headers: STAFF_HEADERS }
   );
 }
