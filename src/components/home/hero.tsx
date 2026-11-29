@@ -41,9 +41,9 @@ export function Hero() {
           <div className="hidden lg:block animate-fade-up-delay">
             <Image
               src={IMAGES.heroFamily}
-              alt="A family receiving the keys to their new home, with the Wasatch mountains behind them"
-              width={1400}
-              height={788}
+              alt="A smiling family receiving the keys to their new home, with Utah's mountains behind them"
+              width={1600}
+              height={1000}
               priority
               sizes="(min-width: 1024px) 600px, 0px"
               className="w-full rounded-[20px] shadow-[0_24px_48px_rgba(0,75,27,0.14)] object-cover"

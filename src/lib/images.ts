@@ -15,8 +15,8 @@ export const IMAGES = {
   logoSmall: "/images/logo-400.png",
   /** Original vector of the previous wordmark; kept for print use. */
   logoMark: "/images/logo.svg",
-  /** Family on their new doorstep with the Wasatch behind. Home page hero. */
-  heroFamily: "/images/hero-family.jpg",
+  /** Family receiving their keys outside a Utah home, mountains behind. Home page hero (1600x1000). */
+  heroFamily: "/images/hero-utah-family.jpg",
   /** Utah county map with the northern counties called out. Service-area section. */
   northernUtahMap: "/images/northern-utah-map.jpg",
   /** Scott Boerstra, Broker/Manager. About page. */
