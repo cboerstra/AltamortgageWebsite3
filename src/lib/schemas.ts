@@ -11,6 +11,10 @@ export const leadSchema = z.object({
   source: z.string().optional(),
   utm: z.record(z.string(), z.string()).optional(),
   timestamp: z.string().optional(),
+  /** Ticked "contact me by text message and email" (quiz reward claim). */
+  contactConsent: z.boolean().optional(),
+  /** Pass code shown after passing the first-time homebuyer quiz. */
+  quizPassCode: z.string().regex(/^FTHB-[A-Z0-9]{4}$/, "Invalid pass code").optional(),
 });
 
 export type LeadFormData = z.infer<typeof leadSchema>;

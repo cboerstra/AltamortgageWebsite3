@@ -68,6 +68,8 @@ export async function POST(request: NextRequest) {
       ["Preferred contact", lead.preferredContact ?? ""],
       ["Best time to call", lead.bestTimeToCall ?? ""],
       ["Page", lead.source ?? ""],
+      ["Quiz pass code", lead.quizPassCode ?? ""],
+      ["Agreed to texts and email", lead.contactConsent === true ? "Yes" : ""],
     ];
 
     // Everything after the first four rows is context for the CRM activity note.
@@ -85,7 +87,7 @@ export async function POST(request: NextRequest) {
         phone: lead.phone,
         source: "contact_form",
         message: message || undefined,
-        smsConsent: false,
+        smsConsent: lead.contactConsent === true,
         loanType,
       }),
       sendLeadNotification({ name: lead.name, loanType, rows }),

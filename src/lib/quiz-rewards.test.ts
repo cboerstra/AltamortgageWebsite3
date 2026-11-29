@@ -44,3 +44,23 @@ describe("home page", () => {
     expect(hero).toMatch(/href="\/quiz-rewards"[^>]*>\s*(<[^>]+>\s*)*Quiz Rewards/);
   });
 });
+
+describe("quiz reward claim form", () => {
+  it("posts the visitor's details to the leads API", () => {
+    expect(quiz).toContain('id="claim-form"');
+    expect(quiz).toContain('fetch("/api/leads"');
+    for (const field of ['name="name"', 'name="email"', 'name="phone"']) expect(quiz).toContain(field);
+  });
+
+  it("requires a ticked consent box for texts and email", () => {
+    expect(quiz).toMatch(/<input[^>]*type="checkbox"[^>]*id="claim-consent"[^>]*required/);
+    expect(quiz).toContain("contact me by text message and email");
+    expect(quiz).toContain("Reply STOP");
+  });
+
+  it("states the form and consent in the reward terms", () => {
+    const terms = quiz.match(/<div class="disclaimer">([\s\S]*?)<\/div>/)?.[1] ?? "";
+    expect(terms).toContain("submit the claim form on this page");
+    expect(terms).toContain("by text message and email");
+  });
+});
