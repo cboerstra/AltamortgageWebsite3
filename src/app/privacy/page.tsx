@@ -14,7 +14,7 @@ export default function PrivacyPage() {
       <Breadcrumbs items={[{ label: "Privacy Policy" }]} />
 
       <h1 className="mt-6 text-4xl font-bold text-navy">Privacy Policy</h1>
-      <p className="mt-2 text-sm text-text-muted">Last updated: November 2026</p>
+      <p className="mt-2 text-sm text-text-muted">Last updated: December 2026</p>
 
       <div className="mt-8 space-y-8">
         <p className="text-text-muted leading-relaxed">
@@ -183,6 +183,25 @@ export default function PrivacyPage() {
               Google Analytics Opt-out Browser Add-on
             </a>
             , or by blocking or deleting cookies in your browser settings.
+          </p>
+          <h3 className="text-xl font-semibold text-text mt-6 mb-3">
+            Visitor Identification
+          </h3>
+          <p className="text-text-muted leading-relaxed">
+            We use Datamoon, which works with LiveIntent, to help us recognize
+            who visits our website, even if you do not fill out a form. These
+            companies use cookies and similar technologies to match your browser
+            to a coded (hashed) version of an email address. They receive the
+            pages you view, how you reached our website, and ad click
+            identifiers, and may use this to identify you. We may use the results
+            to contact you or to show you advertising about our services.
+          </p>
+          <p className="text-text-muted leading-relaxed mt-3">
+            These tools do not run on our loan application or borrower portal
+            pages. To opt out, turn on Global Privacy Control in your browser or
+            a browser extension, and we will not load them. You can also block
+            or delete cookies in your browser settings, or contact us using the
+            information below.
           </p>
         </section>
 

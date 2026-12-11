@@ -22,6 +22,6 @@ describe("privacy policy: Google Analytics", () => {
   });
 
   it("shows the date of this update", () => {
-    expect(page).toContain("Last updated: November 2026");
+    expect(page).toContain("Last updated: December 2026");
   });
 });
