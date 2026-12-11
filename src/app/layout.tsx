@@ -6,7 +6,6 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { MobileCTABar } from "@/components/layout/mobile-cta-bar";
 import { GoogleAnalytics } from "@/components/analytics/google-analytics";
-import { Datamoon } from "@/components/analytics/datamoon";
 
 const nunitoSans = Nunito_Sans({ subsets: ["latin"], variable: "--font-sans-var", weight: ["400", "600", "700"], display: "swap" });
 const lora = Lora({ subsets: ["latin"], variable: "--font-display-var", weight: ["600", "700"], display: "swap" });
@@ -39,7 +38,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <MobileCTABar />
         {GA_ID && <GoogleAnalytics id={GA_ID} />}
-        <Datamoon />
       </body>
     </html>
   );

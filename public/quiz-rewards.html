@@ -238,23 +238,6 @@
   gtag("config", "G-20310CDH2P");
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-20310CDH2P"></script>
-<script>
-(function () {
-  if (window.pixelClientId) return;
-  if (window.location.hostname !== "www.altamortgagegroup.net") return;
-  if (window.navigator.globalPrivacyControl) return;
-  var isPrivate = /^\/(apply|portal)(\/|$)/i;
-  if (isPrivate.test(window.location.pathname)) return;
-  // Datamoon is sent the referring address; application links carry a token.
-  if (document.referrer && isPrivate.test(new URL(document.referrer).pathname)) return;
-  window.pixelClientId = "altamortgagegroupnet";
-  var tag = document.createElement("script");
-  tag.async = true;
-  tag.src = "https://app.datamoon.com/script?request_id=altamortgagegroupnet&t=" + Date.now();
-  var first = document.getElementsByTagName("script")[0];
-  first.parentNode.insertBefore(tag, first);
-})();
-</script>
 </head>
 <body>
 
